@@ -18,7 +18,7 @@ from graph_reader import EvidencePath, Reader, bm25_pool, candidate_paths, words
 
 METHODS = ("BM25", "BM25-div", "IG", "IG-div", "IG-del")
 K = 3
-SEED = 20261217
+SEED = 50
 SAMPLE_SIZE = 400
 DEV_SHA256 = "4e9ecb5c8d3b719f624d66b60f8d56bf227f03914f5f0753d6fa1b359d7104ea"
 EPSILON = 0.05
@@ -197,7 +197,7 @@ def paired_interval(left, right, rng, resamples=2000):
 
 def summarize(rows):
     result = {}
-    rng = random.Random(SEED + 1)
+    rng = random.Random(SEED)
     for method in METHODS:
         evaluations = [row["methods"][method] for row in rows]
         result[method] = {
